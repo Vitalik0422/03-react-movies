@@ -9,7 +9,7 @@ interface MovieModalProps {
 }
 
 const MovieModal = ({
-  movie: { title, overview, release_date, vote_average, poster_path },
+  movie: { title, overview, release_date, vote_average, backdrop_path },
   onClose,
 }: MovieModalProps) => {
   useEffect(() => {
@@ -46,7 +46,7 @@ const MovieModal = ({
           &times;
         </button>
         <img
-          src={`https://image.tmdb.org/t/p/original${poster_path}`}
+          src={`https://image.tmdb.org/t/p/original${backdrop_path}`}
           alt={title}
           className={css.image}
         />
@@ -57,7 +57,7 @@ const MovieModal = ({
             <strong>Release Date:</strong> {release_date}
           </p>
           <p>
-            <strong>Rating:</strong> {vote_average}
+            <strong>Rating:</strong> {vote_average / 10}
           </p>
         </div>
       </div>

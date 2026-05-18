@@ -3,14 +3,14 @@ import type { Movie } from '../../types/movie';
 
 interface MovieGridProps {
   movies: Movie[];
-  onSelect: (id: number) => void;
+  onSelect: (id: Movie) => void;
 }
 
 const MovieGrid = ({ movies, onSelect }: MovieGridProps) => {
   return (
     <ul className={css.grid}>
       {movies.map((elem) => (
-        <li key={elem.id} onClick={() => onSelect(elem.id)}>
+        <li key={elem.id} onClick={() => onSelect(elem)}>
           <div className={css.card}>
             <img
               className={css.image}
