@@ -19,6 +19,7 @@ function App() {
       setIsError(false);
       const data: Movie[] = await fetchMovies(query);
       if (data.length === 0) {
+        setMovies([]);
         toast.error('No movies found for your request.');
         return;
       }
